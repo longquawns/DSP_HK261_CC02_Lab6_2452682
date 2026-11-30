@@ -1,4 +1,6 @@
 // Exercise 4.4: periodic signal, DTFS spectra and Parseval check
+clear; clc;
+if ~isdir("graphics") then mkdir("graphics"); end
 N  = 6;
 xp = [3 2 1 0 1 2];                    // one period, n = 0..5 (arrow at n = 0)
 
@@ -8,7 +10,7 @@ xn = xp(n - N*floor(n/N) + 1);
 
 // DTFS coefficients: c_k = (1/N) sum x(n) exp(-j 2 pi k n / N)
 // Scilab's fft uses the same sign convention.
-c = fft(xp) / N;
+c = fft(xp, -1) / N;
 tol = 1d-10 * max(abs(c));
 c(abs(c) <= tol) = 0;                  // set round-off values (~1e-16) to exact zero
 
@@ -82,3 +84,5 @@ Pt = sum(abs(xp).^2) / N;              // time-domain power
 Pf = sum(abs(c).^2);                   // frequency-domain power
 mprintf("Time-domain power      = %.6f\n", Pt);
 mprintf("Frequency-domain power = %.6f\n", Pf);
+
+xs2png(0, "graphics/extra4-4.png");

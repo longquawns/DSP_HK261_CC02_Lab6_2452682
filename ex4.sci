@@ -1,24 +1,20 @@
-// Magnitude and phase spectra of H(e^{jw}) = 1/(1 + 0.1e^{-jw} + 0.2e^{-j2w})
-
-w = linspace(-%pi, %pi, 1000);       // one period of the DTFT
-
-H = 1 ./ (1 + 0.1*exp(-%i*w) + 0.2*exp(-%i*2*w));
-
-mag = abs(H);                        // magnitude spectrum
-ph  = atan(imag(H), real(H));        // phase spectrum (radians, principal value)
+// Run from the project root.
+clear; clc;
+if ~isdir("graphics") then mkdir("graphics"); end
+w = linspace(-%pi, %pi, 2001);
+H = 1 ./ (1 + 0.1*exp(-%i*w) + 0.2*exp(-2*%i*w));
+mag = abs(H);
+ph = atan(imag(H), real(H));
 
 scf(0); clf();
-
 subplot(2,1,1);
-plot(w, mag, 'b-');
-xlabel('ω (rad/sample)');
-ylabel('|H(e^{jω})|');
-title('Magnitude spectrum of H(e^{jω})');
-xgrid();
-
+plot(w, mag, "b-");
+xlabel("w (rad/sample)"); ylabel("Magnitude |H|");
+title("Magnitude of the frequency response"); xgrid();
 subplot(2,1,2);
-plot(w, ph, 'r-');
-xlabel('ω (rad/sample)');
-ylabel('∠H(e^{jω}) (rad)');
-title('Phase spectrum of H(e^{jω})');
-xgrid();
+plot(w, ph, "r-");
+xlabel("w (rad/sample)"); ylabel("Phase (rad)");
+title("Phase of the frequency response"); xgrid();
+xs2png(0, "graphics/ex4.png");
+mprintf("|H(0)| = %.8f\n", 1/1.3);
+mprintf("|H(pi)| = %.8f\n", 1/1.1);
